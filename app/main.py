@@ -20,7 +20,7 @@ class AskRequest(BaseModel):
     freshness: str | None = None
 
 
-app = FastAPI(title="Local Realtime Search", version="0.1.0")
+app = FastAPI(title="Local Realtime Search", version="0.2.0")
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 
 

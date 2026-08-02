@@ -1,6 +1,8 @@
 # LM Studio Realtime Search MCP
 
 [![CI](https://github.com/MirLunaDEV/local-realtime-search/actions/workflows/ci.yml/badge.svg)](https://github.com/MirLunaDEV/local-realtime-search/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/MirLunaDEV/local-realtime-search?display_name=tag)](https://github.com/MirLunaDEV/local-realtime-search/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Give LM Studio local models ChatGPT-like realtime web research through MCP.
 
@@ -9,7 +11,7 @@ No API keys. No login. Local SearXNG. Clickable sources. Works with the model yo
 ```text
 LM Studio chat model
 -> MCP local_research tool
--> SearXNG + DuckDuckGo fallback + page extraction
+-> resilient keyless SearXNG engines + fallbacks + page extraction
 -> citations, source links, provider health, warnings
 -> your local model writes the final answer
 ```
@@ -44,6 +46,19 @@ Use it for:
 - Explicit LM Studio model selection with no hidden fallback
 - Safer handling for reasoning models that return empty final content
 - `fast`, `balanced`, `deep`, and `deepsearch` research modes
+- Adaptive `auto` mode that selects research depth for each question
+- `local_status` diagnostics and `local_recover` one-click backend recovery
+- Windows one-click launcher for Docker, SearXNG, and LM Studio
+
+## Demo
+
+The 60-second demo path shows a local model calling MCP, collecting live evidence, and returning clickable citations:
+
+```text
+Use local_research to answer: What changed recently in LM Studio MCP support? Include sources.
+```
+
+See [`docs/demo.md`](docs/demo.md) for the recording script, expected health checks, and verification commands.
 
 ## Quick Start
 
@@ -53,6 +68,16 @@ Requirements:
 - [uv](https://docs.astral.sh/uv/)
 - Docker Desktop, for local SearXNG
 - LM Studio 0.3.17+ with MCP support
+
+On Windows, the easiest startup path is to double-click:
+
+```text
+START_LOCAL_SEARCH.cmd
+```
+
+The launcher starts Docker Desktop when needed, waits for local SearXNG, and opens LM Studio if it is not already running. It never loads or switches the LM Studio model, so you stay in control of which local model is active.
+
+To start the optional API/UI too, run `START_LOCAL_SEARCH.cmd api` from PowerShell or Command Prompt.
 
 Clone and install:
 
@@ -359,6 +384,14 @@ LM Studio shows no tool:
 - Launch checklist: [`docs/launch-checklist.md`](docs/launch-checklist.md)
 - Docker guide: [`docs/docker.md`](docs/docker.md)
 - MCP config template: [`mcp/lmstudio.mcp.json`](mcp/lmstudio.mcp.json)
+
+## Maintainers And Community
+
+- Changes: [`CHANGELOG.md`](CHANGELOG.md)
+- Contributing: [`CONTRIBUTING.md`](CONTRIBUTING.md)
+- Security policy: [`SECURITY.md`](SECURITY.md)
+- Code of conduct: [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)
+- Release/demo checklist: [`docs/launch-checklist.md`](docs/launch-checklist.md)
 
 ## License
 

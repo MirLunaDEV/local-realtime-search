@@ -41,3 +41,33 @@ def test_mcp_wrapper_starts_backend_before_server() -> None:
     assert "docker compose up -d searxng" in script
     assert "http://127.0.0.1:8080/search?q=health%20check&format=json" in script
     assert "scripts/mcp_server.py" in script
+
+
+def test_one_click_launcher_starts_backend_and_preserves_model_choice() -> None:
+    command = (ROOT / "START_LOCAL_SEARCH.cmd").read_text(encoding="utf-8")
+    script = (ROOT / "scripts" / "start_local_realtime_search.ps1").read_text(encoding="utf-8")
+
+    assert "-ExecutionPolicy Bypass" in command
+    assert "scripts\\start_local_realtime_search.ps1" in command
+    assert 'Join-Path $PSScriptRoot "start_search_backend.ps1"' in script
+    assert 'Get-Process -Name "LM Studio"' in script
+    assert "never changes it" in script
+    assert "models/load" not in script
+
+
+def test_searxng_uses_multiple_keyless_general_search_engines() -> None:
+    settings = (ROOT / "docker" / "searxng" / "settings.yml").read_text(encoding="utf-8")
+
+    assert "keep_only:" in settings
+    for engine in ("bing", "mojeek", "mwmbl", "yep"):
+        assert f"- {engine}" in settings
+        assert f"- name: {engine}" in settings
+
+
+def test_compose_ports_are_bound_to_localhost_only() -> None:
+    compose = (ROOT / "docker-compose.yml").read_text(encoding="utf-8")
+
+    assert '"127.0.0.1:8080:8080"' in compose
+    assert '"127.0.0.1:8787:8787"' in compose
+    assert '- "8080:8080"' not in compose
+    assert '- "8787:8787"' not in compose

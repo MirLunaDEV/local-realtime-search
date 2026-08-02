@@ -2,6 +2,12 @@
 
 Docker is optional for the MCP-only LM Studio flow, but it is the fastest way to run the local SearXNG backend and the API/UI together.
 
+## One-Click Windows Start
+
+Double-click `START_LOCAL_SEARCH.cmd` in the repository root. It starts Docker Desktop when needed, waits until SearXNG is healthy, and opens LM Studio if it is not already running. The launcher does not load or switch models.
+
+From a terminal, `START_LOCAL_SEARCH.cmd api` also starts the optional API/UI at `http://127.0.0.1:8787`.
+
 ## Search Backend Only
 
 Use this when LM Studio will call the MCP tool directly:
