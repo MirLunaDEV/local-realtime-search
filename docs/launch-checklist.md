@@ -30,7 +30,7 @@ Short:
 ```text
 I built a local realtime web research MCP for LM Studio.
 
-No API keys, no login, local SearXNG, DuckDuckGo fallback, clickable sources, provider health, and direct date/time answers.
+No API keys, no login, local SearXNG with resilient keyless engines, clickable sources, provider health, and direct date/time answers.
 
 It lets your currently loaded LM Studio model call local_research before answering current questions.
 ```
@@ -40,7 +40,7 @@ Long:
 ```text
 I wanted my LM Studio local model to answer current questions with sources without paying for a search API or sending everything to a cloud LLM.
 
-So I built Local Realtime Search: an MCP server for LM Studio that searches local SearXNG, falls back to DuckDuckGo HTML, fetches pages, extracts compact evidence, and returns citation-ready context to the loaded model.
+So I built Local Realtime Search: an MCP server for LM Studio that searches local SearXNG with multiple keyless engines, uses direct-source fallbacks, fetches pages, extracts compact evidence, and returns citation-ready context to the loaded model.
 
 It also has a FastAPI endpoint and browser UI, provider health telemetry, source warnings, SQLite cache, and direct local date/time answers.
 ```

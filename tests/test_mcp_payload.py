@@ -166,3 +166,27 @@ def test_mcp_payload_does_not_treat_empty_backend_as_failure_when_citations_exis
     assert payload["evidence_status"]["search_backend_required_for_success"] is False
     assert "do not say the whole research failed" in payload["instruction_to_model"]
     assert "when citations exist" in payload["synthesis_contract"]["empty_backend_policy"]
+
+
+def test_mcp_payload_hides_api_only_model_warning_and_blocks_unrelated_fixes() -> None:
+    model_warning = (
+        "Config LM_STUDIO_MODEL: LM Studio model is still the placeholder value; "
+        "this only affects /ask API synthesis, not the LM Studio MCP tool result."
+    )
+    payload = format_mcp_research_payload(
+        {
+            "direct_answer": "Research complete.",
+            "citations": [],
+            "sources": [],
+            "warnings": [model_warning],
+            "config": {
+                "status": "warning",
+                "issues": [{"severity": "warning", "field": "LM_STUDIO_MODEL", "message": model_warning}],
+            },
+        }
+    )
+
+    assert payload["warnings"] == []
+    assert payload["config"] == {"status": "ok", "issues": []}
+    assert "LM_STUDIO_MODEL/.env changes" in payload["synthesis_contract"]["diagnostic_policy"]
+    assert "unrelated replacement software" in payload["instruction_to_model"]

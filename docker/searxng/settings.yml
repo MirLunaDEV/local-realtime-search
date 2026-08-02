@@ -1,4 +1,10 @@
-use_default_settings: true
+use_default_settings:
+  engines:
+    keep_only:
+      - bing
+      - mojeek
+      - mwmbl
+      - yep
 
 general:
   instance_name: "local-realtime-search"
@@ -8,10 +14,19 @@ search:
     - html
     - json
 
+engines:
+  - name: bing
+    disabled: false
+  - name: mojeek
+    disabled: false
+  - name: mwmbl
+    disabled: false
+  - name: yep
+    disabled: false
+
 server:
   bind_address: "0.0.0.0"
   port: 8080
   secret_key: "local-realtime-search-dev-key"
   limiter: false
   public_instance: false
-

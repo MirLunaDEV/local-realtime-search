@@ -64,6 +64,31 @@ def _source_summary(sources: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def _mcp_warnings(context: Mapping[str, Any]) -> list[Any]:
+    return [
+        warning
+        for warning in list(context.get("warnings", []) or [])
+        if not str(warning).startswith("Config LM_STUDIO_MODEL:")
+    ]
+
+
+def _mcp_config(context: Mapping[str, Any]) -> dict[str, Any]:
+    raw_config = context.get("config")
+    if not isinstance(raw_config, Mapping):
+        return {}
+    issues = [
+        dict(issue)
+        for issue in list(raw_config.get("issues", []) or [])
+        if isinstance(issue, Mapping) and issue.get("field") != "LM_STUDIO_MODEL"
+    ]
+    status = "ok"
+    if any(issue.get("severity") == "error" for issue in issues):
+        status = "error"
+    elif issues:
+        status = "warning"
+    return {"status": status, "issues": issues}
+
+
 def _evidence_status(
     context: Mapping[str, Any],
     *,
@@ -164,6 +189,10 @@ def format_mcp_research_payload(
             "empty_backend_policy": (
                 "Do not describe the whole research as failed only because SearXNG/DuckDuckGo are empty when citations exist."
             ),
+            "diagnostic_policy": (
+                "Do not suggest systemctl, LM_STUDIO_MODEL/.env changes, or unrelated replacement software. "
+                "For backend recovery, recommend the local_recover MCP tool only when evidence collection failed."
+            ),
         },
         "instruction_to_model": (
             "Tool use is complete. Write the final answer now in the user's language and normal assistant content; "
@@ -173,7 +202,8 @@ def format_mcp_research_payload(
             "indicate weak coverage. If citations exist, do not say the whole research failed only because SearXNG "
             "or DuckDuckGo are empty/degraded. In deepsearch mode, write a structured research brief with source "
             "agreement, disagreements, and remaining unknowns. Follow answer_strategy.guidance when present. If "
-            "citations are empty, report the failed evidence collection instead of inventing facts."
+            "citations are empty, report the failed evidence collection instead of inventing facts. Do not suggest "
+            "systemctl, LM_STUDIO_MODEL/.env changes, or unrelated replacement software."
         ),
         "terminal_result": True,
         "citations_empty": not citations,
@@ -202,11 +232,11 @@ def format_mcp_research_payload(
         "provider_health": context.get("provider_health", []),
         "search_backend_status": context.get("search_backend_status", {}),
         "weather_provider_status": context.get("weather_provider_status", {}),
-        "warnings": context.get("warnings", []),
+        "warnings": _mcp_warnings(context),
         "confidence": context.get("confidence"),
         "timings_ms": context.get("timings_ms", {}),
         "cache_hits": context.get("cache_hits", {}),
         "fetcher_counts": context.get("fetcher_counts", {}),
         "knowledge_prior": context.get("knowledge_prior"),
-        "config": context.get("config", {}),
+        "config": _mcp_config(context),
     }

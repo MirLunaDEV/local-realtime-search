@@ -8,7 +8,7 @@ services:
     profiles:
       - api
     ports:
-      - "8787:8787"
+      - "127.0.0.1:8787:8787"
     depends_on:
       searxng:
         condition: service_healthy
@@ -44,7 +44,7 @@ services:
     image: searxng/searxng:latest
     container_name: local-realtime-searxng
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     volumes:
       - ./docker/searxng:/etc/searxng:ro
     environment:
