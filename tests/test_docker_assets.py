@@ -20,8 +20,16 @@ def test_dockerfile_runs_uvicorn_app() -> None:
     dockerfile = (ROOT / "Dockerfile").read_text(encoding="utf-8")
 
     assert "python:3.12-slim" in dockerfile
-    assert "uv sync --frozen --no-dev" in dockerfile
+    assert "uv sync --frozen --no-dev --extra mcp" in dockerfile
+    assert "COPY scripts/mcp_server.py ./scripts/mcp_server.py" in dockerfile
     assert 'CMD ["/app/.venv/bin/uvicorn", "app.main:app"' in dockerfile
+
+
+def test_glama_metadata_names_repository_maintainer() -> None:
+    metadata = (ROOT / "glama.json").read_text(encoding="utf-8")
+
+    assert '"$schema": "https://glama.ai/mcp/schemas/server.json"' in metadata
+    assert '"MirLunaDEV"' in metadata
 
 
 def test_windows_helper_can_start_api_profile() -> None:
