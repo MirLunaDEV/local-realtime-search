@@ -18,10 +18,12 @@ The project is maintained by its original author and publishes source, tests, Do
 
 - Repository: https://github.com/MirLunaDEV/local-realtime-search
 - CI: https://github.com/MirLunaDEV/local-realtime-search/actions/workflows/ci.yml
-- Releases: https://github.com/MirLunaDEV/local-realtime-search/releases
+- v0.2.0 release: https://github.com/MirLunaDEV/local-realtime-search/releases/tag/v0.2.0
 - Changelog: https://github.com/MirLunaDEV/local-realtime-search/blob/main/CHANGELOG.md
 - Security policy: https://github.com/MirLunaDEV/local-realtime-search/blob/main/SECURITY.md
 - Benchmark documentation: https://github.com/MirLunaDEV/local-realtime-search#benchmark
+- awesome-mcp-servers submission: https://github.com/punkpeye/awesome-mcp-servers/pull/11384
+- MCP.Directory submission: pending directory review as of 2026-08-02.
 
 ## Submission Values To Verify
 
